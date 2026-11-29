@@ -57,6 +57,7 @@ realistic photo, 3D render, different boy, changed hairstyle, straight hair, blo
 - Предметы-связки (поводок, луч, провод) описывать как ОДИН непрерывный объект от А до Б (Animals v1: вышло два поводка).
 - Второстепенным персонажам задавать причёску, НЕ похожую на героя (не кудрявые каштановые): «short slick black hair» и т.п. (Truth v1: официант-«двойник»).
 - Сплит «тогда/сейчас»: явно писать «right half 30% darker and cooler than the left half» — иначе половины выходят одинаковыми (Live Forever v1). Слёзы писать «big, clearly visible tear streams».
+- Лицо героя ставить почти АНФАС (лёгкий поворот), руки не возле глаз; писать «both eyes fully visible, same shape and size, on the same line». Резкие 3/4 и ладонь у глаз дают «один глаз» и несимметрию (Second Sun v1–v2).
 - Изоляция цвета (серый мир + цветной герой) работает отлично — использовать для тем «сила над миром».
 
 ## 6. Edit Prompt — шаблон
