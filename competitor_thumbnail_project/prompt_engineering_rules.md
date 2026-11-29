@@ -53,6 +53,8 @@ realistic photo, 3D render, different boy, changed hairstyle, straight hair, blo
 - Писать «upright, not italic» для заголовка: ChatGPT иногда делает курсив (Walter White v1).
 - Второстепенным подросткам писать «teenage, no stubble», иначе рисует взрослых (Stop Time v1).
 - Писать «no letters on clothing»: ChatGPT ставит буквы на куртки (Stop Time v1).
+- В эмоции шока писать «keep his large dark-brown irises visible, no tiny dot pupils» — иначе пропадает узнаваемый взгляд (Animals v1).
+- Предметы-связки (поводок, луч, провод) описывать как ОДИН непрерывный объект от А до Б (Animals v1: вышло два поводка).
 - Изоляция цвета (серый мир + цветной герой) работает отлично — использовать для тем «сила над миром».
 
 ## 6. Edit Prompt — шаблон
