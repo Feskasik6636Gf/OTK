@@ -46,7 +46,7 @@
 
 ## 5. Стандартный negative prompt
 ```
-realistic photo, 3D render, different boy, changed hairstyle, straight hair, blonde hair, different hoodie color, yellow hoodie, blue hoodie, black faceless heads, extra fingers, deformed hands, extra limbs, misspelled text, extra words, random letters, watermark, logo, signature, frame border, blurry face, low contrast, muddy colors, cluttered background, tiny unreadable details, text covering faces, letters or logos on clothing, italic title text, nudity, suggestive pose
+realistic photo, 3D render, different boy, changed hairstyle, straight hair, blonde hair, different hoodie color, yellow hoodie, blue hoodie, black faceless heads, extra fingers, deformed hands, extra limbs, misspelled text, extra words, random letters, watermark, logo, signature, frame border, blurry face, low contrast, muddy colors, cluttered background, tiny unreadable details, text covering faces, other characters with curly brown hair like the hero, letters or logos on clothing, italic title text, nudity, suggestive pose
 ```
 
 ### Уроки из генераций
@@ -55,6 +55,7 @@ realistic photo, 3D render, different boy, changed hairstyle, straight hair, blo
 - Писать «no letters on clothing»: ChatGPT ставит буквы на куртки (Stop Time v1).
 - В эмоции шока писать «keep his large dark-brown irises visible, no tiny dot pupils» — иначе пропадает узнаваемый взгляд (Animals v1).
 - Предметы-связки (поводок, луч, провод) описывать как ОДИН непрерывный объект от А до Б (Animals v1: вышло два поводка).
+- Второстепенным персонажам задавать причёску, НЕ похожую на героя (не кудрявые каштановые): «short slick black hair» и т.п. (Truth v1: официант-«двойник»).
 - Изоляция цвета (серый мир + цветной герой) работает отлично — использовать для тем «сила над миром».
 
 ## 6. Edit Prompt — шаблон
