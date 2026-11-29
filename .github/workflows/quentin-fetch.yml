@@ -17,6 +17,7 @@ jobs:
           run-id: 46248839903
           github-token: ${{ github.token }}
           path: dl
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: |
           ls -la dl
           mkdir -p out
