@@ -46,8 +46,14 @@
 
 ## 5. Стандартный negative prompt
 ```
-realistic photo, 3D render, different boy, changed hairstyle, straight hair, blonde hair, different hoodie color, yellow hoodie, blue hoodie, black faceless heads, extra fingers, deformed hands, extra limbs, misspelled text, extra words, random letters, watermark, logo, signature, frame border, blurry face, low contrast, muddy colors, cluttered background, tiny unreadable details, text covering faces, nudity, suggestive pose
+realistic photo, 3D render, different boy, changed hairstyle, straight hair, blonde hair, different hoodie color, yellow hoodie, blue hoodie, black faceless heads, extra fingers, deformed hands, extra limbs, misspelled text, extra words, random letters, watermark, logo, signature, frame border, blurry face, low contrast, muddy colors, cluttered background, tiny unreadable details, text covering faces, letters or logos on clothing, italic title text, nudity, suggestive pose
 ```
+
+### Уроки из генераций
+- Писать «upright, not italic» для заголовка: ChatGPT иногда делает курсив (Walter White v1).
+- Второстепенным подросткам писать «teenage, no stubble», иначе рисует взрослых (Stop Time v1).
+- Писать «no letters on clothing»: ChatGPT ставит буквы на куртки (Stop Time v1).
+- Изоляция цвета (серый мир + цветной герой) работает отлично — использовать для тем «сила над миром».
 
 ## 6. Edit Prompt — шаблон
 ```
