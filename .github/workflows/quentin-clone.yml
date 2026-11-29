@@ -2,7 +2,7 @@ name: Quentin voice clone
 on:
   push:
     branches: [ccr-49b63a65-rpessl]
-    paths: ['.github/workflows/quentin-clone.yml', 'voice/**']
+    paths: ['.github/workflows/quentin-clone.yml']
   workflow_dispatch:
     inputs:
       text:

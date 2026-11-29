@@ -1,0 +1,44 @@
+name: Quentin narrate
+on:
+  push:
+    branches: [ccr-49b63a65-rpessl]
+    paths: ['.github/workflows/quentin-narrate.yml', 'voice/animals.txt', 'voice/narrate.py']
+permissions:
+  contents: write
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: debpalash/VoiceStudio, path: vs }
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+      - run: pip install uv requests
+      - name: Setup VoiceStudio
+        working-directory: vs
+        run: bun install && bun run setup:api
+      - name: Start backend
+        working-directory: vs
+        run: |
+          nohup bun run dev:api > ../api.log 2>&1 &
+          for i in $(seq 60); do curl -sf localhost:3900/health && break; sleep 3; done
+      - name: Clone and generate
+        run: python voice/narrate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quentin-narration
+          path: |
+            out/
+            api.log
+      - name: Commit result to branch
+        if: success()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f out/animals_quentin.mp3 out/animals_quentin.wav
+          git commit -m "Add narration audio" && git push
