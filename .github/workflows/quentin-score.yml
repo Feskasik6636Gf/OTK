@@ -2,7 +2,7 @@ name: Quentin score narration
 on:
   push:
     branches: [ccr-49b63a65-rpessl]
-    paths: ['.github/workflows/quentin-score.yml', 'voice/score.txt', 'voice/direct.py', 'voice/score_narrate.py', 'voice/score_assemble.py']
+    paths: ['.github/workflows/quentin-score.yml', 'voice/direct.py', 'voice/score_narrate.py', 'voice/score_assemble.py']
 permissions:
   contents: write
 jobs:
