@@ -11,12 +11,30 @@ on:
         description: 'JSON list of shot ranges to render, e.g. ["31-31","32-32"]'
         required: false
         default: ''
-env:
-  SLUG: vo2
+      slug:
+        description: 'video folder under roblox_render/videos'
+        required: false
+        default: 'vo2'
+      mode:
+        description: 'final = render frames + assemble, preview = one frame per shot, assemble = only mix/captions from existing parts'
+        required: false
+        default: 'final'
+      samples:
+        description: 'EEVEE samples'
+        required: false
+        default: '12'
+      pct:
+        description: 'resolution percentage (67 = 720x1280)'
+        required: false
+        default: '67'
 permissions:
   contents: write
+env:
+  SLUG: ${{ inputs.slug || 'vo2' }}
+  MODE: ${{ inputs.mode || 'final' }}
 jobs:
   render:
+    if: ${{ (inputs.mode || 'final') != 'assemble' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -43,13 +61,19 @@ jobs:
           mkdir -p ~/blender && tar -xf /tmp/b.tar.xz -C ~/blender --strip-components=1
       - name: Render shots ${{ matrix.part }}
         env:
-          RENDER_PCT: "67"
+          RENDER_PCT: ${{ inputs.pct || '67' }}
         run: |
-          ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG final ${{ matrix.part }} 12 2>&1 \
-            | grep -E "shot [0-9]+ |FAILED|Traceback|Error:|line [0-9]" | grep -v EGL || true
-          ls roblox_render/videos/${{ env.SLUG }}/frames | wc -l
+          if [ "$MODE" = "preview" ]; then
+            ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG preview ${{ matrix.part }} 8 2>&1 \
+              | grep -E "shot [0-9]+ |FAILED|Traceback|Error|line [0-9]|TIMELINE" | grep -v EGL || true
+            ls roblox_render/videos/$SLUG/preview | wc -l
+          else
+            ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG final ${{ matrix.part }} ${{ inputs.samples || '12' }} 2>&1 \
+              | grep -E "shot [0-9]+ |FAILED|Traceback|Error|line [0-9]|TIMELINE" | grep -v EGL || true
+            ls roblox_render/videos/$SLUG/frames | wc -l
+          fi
       - name: Backup raw frames
-        if: always()
+        if: ${{ env.MODE == 'final' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.SLUG }}-frames-${{ matrix.part }}
@@ -57,6 +81,7 @@ jobs:
           retention-days: 3
           compression-level: 0
       - name: Encode part
+        if: ${{ env.MODE == 'final' }}
         run: |
           cd roblox_render/videos/${{ env.SLUG }}/frames
           first=$(ls *.png | sort | head -1 | cut -d. -f1)
@@ -64,13 +89,72 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/roblox_render/out"
           ffmpeg -v error -y -framerate 30 -start_number $((10#$first)) -i %04d.png -frames:v $n \
             -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slow -crf 11 -pix_fmt yuv420p "$GITHUB_WORKSPACE/roblox_render/out/${SLUG}_part_${first}_${n}.mp4"
-          ls -la "$GITHUB_WORKSPACE/roblox_render/out"
+          ls -la "$GITHUB_WORKSPACE/roblox_render/out" | tail -5
+      - name: Stage previews
+        if: ${{ env.MODE == 'preview' }}
+        run: |
+          mkdir -p roblox_render/out/preview_$SLUG
+          cp roblox_render/videos/$SLUG/preview/shot_*.png roblox_render/out/preview_$SLUG/ || true
+          cp roblox_render/videos/$SLUG/preview/still_*.png roblox_render/out/preview_$SLUG/ 2>/dev/null || true
       - name: Push part
         run: |
           git config user.name "render-bot"
           git config user.email "render-bot@users.noreply.github.com"
           git add roblox_render/out
-          git commit -m "render: part ${{ matrix.part }}"
+          git commit -m "render: ${{ env.MODE }} ${{ matrix.part }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
+
+  assemble:
+    needs: render
+    if: ${{ always() && (inputs.mode || 'final') != 'preview' && (inputs.mode == 'assemble' || needs.render.result != 'cancelled') && inputs.slug != '' && inputs.slug != 'vo2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Pull latest parts
+        run: git pull -q origin ${{ github.ref_name }}
+      - name: Libs
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgl1 \
+            libxkbcommon0 libxi6 libxrender1 libxxf86vm1 libxfixes3 libsm6 libice6 libvulkan1 mesa-vulkan-drivers ffmpeg python3-numpy
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.2.4-linux-x64
+      - name: Download Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o /tmp/b.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.4-linux-x64.tar.xz
+          mkdir -p ~/blender && tar -xf /tmp/b.tar.xz -C ~/blender --strip-components=1
+      - name: Collect sound cues
+        run: |
+          ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG cues all 2>&1 | grep -E "cues:|FAILED|Traceback|Error|TIMELINE" | grep -v EGL || true
+          ls -la roblox_render/videos/$SLUG/audio
+      - name: Assemble (mix, captions, final)
+        run: python3 roblox_render/tools/assemble.py $SLUG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SLUG }}-final
+          path: |
+            roblox_render/out/${{ env.SLUG }}_final.mp4
+            roblox_render/out/${{ env.SLUG }}_phone.mp4
+            roblox_render/videos/${{ env.SLUG }}/captions.ass
+          retention-days: 14
+      - name: Push final
+        run: |
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git add roblox_render/out/${SLUG}_final.mp4 roblox_render/out/${SLUG}_phone.mp4
+          git commit -m "render: ${SLUG} final" || exit 0
           for i in 1 2 3 4 5 6 7 8 9 10; do
             git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
             sleep $((RANDOM % 20 + 5))

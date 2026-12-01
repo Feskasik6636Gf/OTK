@@ -1,0 +1,120 @@
+{
+  "whoosh": {
+    "gain": -2,
+    "lead": 0.15
+  },
+  "poof": {
+    "gain": -2
+  },
+  "sparkle": {
+    "gain": -4
+  },
+  "confetti": {
+    "gain": -2
+  },
+  "boom": {
+    "gain": 3
+  },
+  "rise": {
+    "gain": -4
+  },
+  "zombie": {
+    "gain": -3
+  },
+  "crickets": {
+    "gain": -2
+  },
+  "crowd": {
+    "gain": -4
+  },
+  "footsteps": {
+    "gain": -2
+  },
+  "sneeze": {
+    "gain": -3,
+    "lead": 0.39
+  },
+  "meow": {
+    "gain": -4,
+    "lead": 0.2
+  },
+  "jet": {
+    "gain": -2,
+    "lead": 0.25
+  },
+  "gasp": {
+    "gain": -3
+  },
+  "alarm": {
+    "gain": -4
+  },
+  "splat": {
+    "gain": -2
+  },
+  "rumble": {
+    "gain": 3
+  },
+  "growl": {
+    "gain": 1
+  },
+  "creak": {
+    "gain": -2
+  },
+  "drip": {
+    "gain": -3
+  },
+  "splash": {
+    "gain": 0
+  },
+  "gulp": {
+    "gain": -1
+  },
+  "sizzle": {
+    "gain": -4
+  },
+  "scream_kid": {
+    "gain": -6
+  },
+  "bubble": {
+    "gain": -5
+  },
+  "squeak": {
+    "gain": -4
+  },
+  "grunt": {
+    "gain": -4
+  },
+  "shiver": {
+    "gain": -4
+  },
+  "whisper": {
+    "gain": -1
+  },
+  "heartbeat": {
+    "gain": 3
+  },
+  "echo": {
+    "gain": -3
+  },
+  "retch": {
+    "gain": 0
+  },
+  "scratch": {
+    "gain": -3
+  },
+  "cough": {
+    "gain": 2
+  },
+  "crash": {
+    "gain": 1
+  },
+  "choke": {
+    "gain": 0
+  },
+  "yawn": {
+    "gain": -3
+  },
+  "squelch": {
+    "gain": -1
+  }
+}
