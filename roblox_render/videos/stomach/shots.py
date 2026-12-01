@@ -19,16 +19,16 @@ CRACK_Z = 207.0
 WALL_Z = 78.0                   # straight part of the wall (rope country)
 
 MOODS = {
-    "night": dict(world=(0.05, 0.012, 0.025), sun=(1.0, 0.50, 0.46), sun_s=1.5, fill=(1.0, 0.55, 0.6), fill_e=90000,
-                  glow=900, beam=(1.0, 0.86, 0.6), beam_e=2.2e6),
-    "dusk": dict(world=(0.06, 0.02, 0.03), sun=(1.0, 0.55, 0.32), sun_s=1.8, fill=(1.0, 0.5, 0.4), fill_e=80000,
-                 glow=800, beam=(1.0, 0.6, 0.3), beam_e=1.6e6),
-    "dawn": dict(world=(0.09, 0.04, 0.04), sun=(1.0, 0.8, 0.55), sun_s=2.4, fill=(1.0, 0.72, 0.62), fill_e=110000,
-                 glow=700, beam=(1.0, 0.9, 0.62), beam_e=4.0e6),
-    "alarm": dict(world=(0.08, 0.005, 0.01), sun=(1.0, 0.18, 0.14), sun_s=2.0, fill=(1.0, 0.2, 0.2), fill_e=90000,
-                  glow=900, beam=(1.0, 0.45, 0.25), beam_e=1.4e6),
-    "cold": dict(world=(0.03, 0.04, 0.07), sun=(0.55, 0.65, 1.0), sun_s=1.1, fill=(0.6, 0.7, 1.0), fill_e=70000,
-                 glow=1000, beam=(0.8, 0.9, 1.0), beam_e=1.5e6),
+    "night": dict(world=(0.05, 0.012, 0.025), sun=(1.0, 0.50, 0.46), sun_s=1.5, fill=(1.0, 0.55, 0.6), fill_e=40000,
+                  glow=450, beam=(1.0, 0.86, 0.6), beam_e=2.2e6),
+    "dusk": dict(world=(0.06, 0.02, 0.03), sun=(1.0, 0.55, 0.32), sun_s=1.8, fill=(1.0, 0.5, 0.4), fill_e=36000,
+                 glow=400, beam=(1.0, 0.6, 0.3), beam_e=1.6e6),
+    "dawn": dict(world=(0.09, 0.04, 0.04), sun=(1.0, 0.8, 0.55), sun_s=2.4, fill=(1.0, 0.72, 0.62), fill_e=50000,
+                 glow=350, beam=(1.0, 0.9, 0.62), beam_e=4.0e6),
+    "alarm": dict(world=(0.08, 0.005, 0.01), sun=(1.0, 0.18, 0.14), sun_s=2.0, fill=(1.0, 0.2, 0.2), fill_e=40000,
+                  glow=450, beam=(1.0, 0.45, 0.25), beam_e=1.4e6),
+    "cold": dict(world=(0.03, 0.04, 0.07), sun=(0.55, 0.65, 1.0), sun_s=1.1, fill=(0.6, 0.7, 1.0), fill_e=30000,
+                 glow=500, beam=(0.8, 0.9, 1.0), beam_e=1.5e6),
 }
 
 
@@ -422,12 +422,12 @@ def town(mood="night", tide=0.5, houses=True, ribs=True, cobble=True, beam=True,
     # the crack of light high in the neck
     o.crack = plane("crack", 3.4, 0.9, (0, 0, CRACK_Z), emitm("#fff2c0", 60.0 * crack))
     if beam:
-        bm = mat("beam", (1.0, 0.92, 0.65), 0.5, emit=(1.0, 0.9, 0.6), estr=0.9, alpha=0.07)
+        bm = mat("beam", (1.0, 0.92, 0.65), 0.5, emit=(1.0, 0.9, 0.6), estr=0.45, alpha=0.05)
         cyl("beam", 16.0, CRACK_Z - 2, (0, 0, CRACK_Z / 2), bm, verts=40, r2=1.4)
     # lights
     light("sun", "SUN", (0, 0, 60), cfg["sun_s"], cfg["sun"], 2.0, rot=(38, 0, -20))
     light("fill", "AREA", (0, -42, 36), cfg["fill_e"], cfg["fill"], 34, target=(0, 0, 6))
-    light("wallfill", "POINT", (0, 0, 46), cfg["fill_e"] * 2.2, cfg["fill"], 6.0)
+    light("wallfill", "POINT", (0, 0, 46), cfg["fill_e"] * 0.45, cfg["fill"], 6.0)
     light("tideglow", "POINT", (0, -6, 2.6), cfg["glow"], (0.45, 1.0, 0.25), 1.5)
     light("beam_l", "SPOT", (0, 0, CRACK_Z - 2), cfg["beam_e"] * crack, cfg["beam"], 1.0, rot=(0, 0, 0), spot=26, blend=0.6)
     # tide
