@@ -26,7 +26,7 @@ def house_src(name, wall, roof):
         box(f"{name}_roof{sy}", (9.2, 4.6, 0.5), (0, 1.6 + sy * 1.9, 6.2), Mr, 0.1, rot=(rx, 0, 0), coll=src)
     box(name + "_door", (1.6, 0.2, 3.0), (0, -1.75, 1.5), M("#2a1a14", 0.7), 0.05, coll=src)
     for sx in (-1, 1):
-        box(f"{name}_win{sx}", (1.4, 0.2, 1.3), (sx * 2.6, -1.75, 3.2), emitm("#ffb347", 2.2), 0.05, coll=src)
+        box(f"{name}_win{sx}", (1.4, 0.2, 1.3), (sx * 2.6, -1.75, 3.2), emitm("#ffb347", 5.0), 0.05, coll=src)
     for sx in (-1, 1):                                   # porch rail posts
         box(f"{name}_post{sx}", (0.25, 0.25, 1.6), (sx * 5.2, -4.8, 0.8), Mp, 0.03, coll=src)
     box(name + "_rail", (10.4, 0.2, 0.2), (0, -4.8, 1.5), Mp, 0.03, coll=src)
@@ -39,7 +39,7 @@ def chain_line(name, x, y, z0, z1):
 
 
 def chain_city(t0, t1, ground=None, count=9, dim=1.0, lantern_glow=False, skip=()):
-    world((0.012, 0.016, 0.034), 0.3)
+    world((0.05, 0.07, 0.13), 0.9)
     o = type("O", (), {})()
     ceil = plane("ceiling", 600, 600, (0, 0, CZ), flesh("ceil", "#3a3d46", "#15171c", scale=0.3, rough=0.8, bump=1.0, emit=0.03))
     srcs = [house_src("HA", "#b08a5a", "#6a3a2a"), house_src("HB", "#8aa0b0", "#3a4a5a"), house_src("HC", "#a0705a", "#4a3a3a")]
@@ -52,9 +52,10 @@ def chain_city(t0, t1, ground=None, count=9, dim=1.0, lantern_glow=False, skip=(
         h = instance(f"house{k}", srcs[k % 3], (x, y, dz), (1, 1, 1), None, (0, 0, (k % 3 - 1) * 6))
         chain_line(f"chain{k}", x, y + 1.6, dz + 6.4, CZ)
         o.houses.append(h)
-    light("key", "AREA", (0, -34, 22), 36000 * dim, (1.0, 0.78, 0.55), 22, target=(0, 0, 2))
-    light("rim", "AREA", (0, 40, 24), 24000 * dim, (0.45, 0.6, 1.0), 26, target=(0, 0, 2))
-    light("under", "POINT", (0, -6, -8), 1400 if lantern_glow else 300, (1.0, 0.7, 0.35), 3)
+    light("key", "AREA", (0, -34, 22), 120000 * dim, (1.0, 0.8, 0.58), 22, target=(0, 0, 2))
+    light("rim", "AREA", (0, 40, 24), 70000 * dim, (0.5, 0.65, 1.0), 26, target=(0, 0, 2))
+    light("ceilfill", "AREA", (0, 0, 40), 26000 * dim, (0.7, 0.8, 1.0), 60, rot=(0, 0, 0))
+    light("under", "POINT", (0, -6, -8), 5000 if lantern_glow else 1500, (1.0, 0.7, 0.35), 3)
     if ground is not None:
         lower_world(ground)
     return o
