@@ -103,7 +103,7 @@ jobs:
           git add roblox_render/out
           git commit -m "render: ${{ env.MODE }} ${{ matrix.part }}" || exit 0
           for i in 1 2 3 4 5 6 7 8 9 10; do
-            git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
+            git pull --rebase --autostash -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
@@ -156,7 +156,7 @@ jobs:
           git add roblox_render/out/${SLUG}_final.mp4 roblox_render/out/${SLUG}_phone.mp4
           git commit -m "render: ${SLUG} final" || exit 0
           for i in 1 2 3 4 5 6 7 8 9 10; do
-            git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
+            git pull --rebase --autostash -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
