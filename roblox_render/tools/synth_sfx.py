@@ -209,11 +209,53 @@ GAIN = dict(rumble=3, growl=1, creak=-2, drip=-3, splash=0, gulp=-1, sizzle=-4, 
             yawn=-3, squelch=-1)
 
 
-def music(path, dur):
+def knock():
+    d = 0.35; n = int(d * SR); t = t_(d)
+    x = sine(np.full(n, 130.0) * (1 - 0.4 * t / d), d) * decay(d, 22) + 0.35 * bp(noise(d), 200, 1800) * decay(d, 40)
+    return x
+
+
+def chain():
+    d = 1.0; n = int(d * SR); x = np.zeros(n)
+    for off in (0.0, 0.07, 0.15, 0.22, 0.4):
+        k = int(off * SR); m = int(0.18 * SR); tt = np.arange(m) / SR
+        f = rng.uniform(2200, 4200)
+        x[k:k + m] += (sine(np.full(m, f), 0.18) + 0.5 * bp(noise(0.18), 1500, 9000)) * np.exp(-tt * 30)
+    return x
+
+
+def sniff():
+    d = 0.5; n = int(d * SR); t = t_(d)
+    return bp(noise(d), 800, 5000) * (np.abs(np.sin(2 * np.pi * 5 * t))) * env(n, 0.02, 0.2)
+
+
+def bell():
+    d = 2.4; t = t_(d); x = np.zeros_like(t)
+    for f, g in ((220, 1.0), (554, 0.6), (880, 0.45), (1320, 0.25), (1990, 0.15)):
+        x += g * np.sin(2 * np.pi * f * t) * np.exp(-t * (1.4 + f / 700))
+    return x * env(len(t), 0.002, 0.3)
+
+
+def grind():
+    d = 1.6; n = int(d * SR); t = t_(d)
+    x = bp(noise(d), 60, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) + 0.4 * bp(noise(d), 1200, 4000) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t))
+    return x * env(n, 0.15, 0.4)
+
+
+def hiss():
+    d = 1.0; n = int(d * SR)
+    return bp(noise(d), 4000, 15000) * env(n, 0.05, 0.5)
+
+
+SFX.update(knock=knock, chain=chain, sniff=sniff, bell=bell, grind=grind, hiss=hiss)
+GAIN.update(knock=2, chain=-1, sniff=-3, bell=-2, grind=0, hiss=-4)
+
+
+def music(path, dur, root=1.0, pulse_end=1.0):
     """Dark ambient bed: detuned drones, slow swell, a heartbeat pulse that quickens near the end."""
     n = int(dur * SR); t = np.arange(n) / SR
     L = np.zeros(n); R = np.zeros(n)
-    for f, g in ((55.0, 0.5), (82.4, 0.35), (110.0, 0.25), (130.8, 0.18), (164.8, 0.12)):
+    for f, g in ((55.0 * root, 0.5), (82.4 * root, 0.35), (110.0 * root, 0.25), (130.8 * root, 0.18), (164.8 * root, 0.12)):
         for det, pan in ((-0.4, 0.3), (0.0, 0.5), (0.5, 0.7)):
             ph = rng.random() * 6.28
             x = np.sin(2 * np.pi * (f + det) * t + ph + 0.4 * np.sin(2 * np.pi * 0.11 * t)) * g
@@ -247,7 +289,8 @@ def music(path, dur):
 if __name__ == "__main__":
     if "--music" in sys.argv:
         i = sys.argv.index("--music")
-        music(os.path.join(ROOT, sys.argv[i + 1]) if not os.path.isabs(sys.argv[i + 1]) else sys.argv[i + 1], float(sys.argv[i + 2]))
+        music(os.path.join(ROOT, sys.argv[i + 1]) if not os.path.isabs(sys.argv[i + 1]) else sys.argv[i + 1], float(sys.argv[i + 2]),
+              float(sys.argv[i + 3]) if len(sys.argv) > i + 3 else 1.0)
         sys.exit(0)
     for k, fn in SFX.items():
         save(k, fn())

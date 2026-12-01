@@ -1,0 +1,897 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "word": "wall",
+  "start": 0.14,
+  "end": 0.38
+ },
+ {
+  "word": "around",
+  "start": 0.38,
+  "end": 0.64
+ },
+ {
+  "word": "our",
+  "start": 0.64,
+  "end": 0.82
+ },
+ {
+  "word": "city",
+  "start": 0.82,
+  "end": 1.12
+ },
+ {
+  "word": "gets",
+  "start": 1.12,
+  "end": 1.4
+ },
+ {
+  "word": "one",
+  "start": 1.4,
+  "end": 1.74
+ },
+ {
+  "word": "step",
+  "start": 1.74,
+  "end": 2.02
+ },
+ {
+  "word": "closer",
+  "start": 2.02,
+  "end": 2.5
+ },
+ {
+  "word": "every",
+  "start": 2.5,
+  "end": 2.98
+ },
+ {
+  "word": "night.",
+  "start": 2.98,
+  "end": 3.3
+ },
+ {
+  "word": "It's",
+  "start": 3.78,
+  "end": 4.04
+ },
+ {
+  "word": "taller",
+  "start": 4.04,
+  "end": 4.3
+ },
+ {
+  "word": "than",
+  "start": 4.3,
+  "end": 4.5
+ },
+ {
+  "word": "the",
+  "start": 4.5,
+  "end": 4.64
+ },
+ {
+  "word": "clouds",
+  "start": 4.64,
+  "end": 5.04
+ },
+ {
+  "word": "and",
+  "start": 5.04,
+  "end": 5.34
+ },
+ {
+  "word": "smooth",
+  "start": 5.34,
+  "end": 5.76
+ },
+ {
+  "word": "as",
+  "start": 5.76,
+  "end": 6.0
+ },
+ {
+  "word": "glass.",
+  "start": 6.0,
+  "end": 6.3
+ },
+ {
+  "word": "Last",
+  "start": 6.94,
+  "end": 7.26
+ },
+ {
+  "word": "year,",
+  "start": 7.26,
+  "end": 7.52
+ },
+ {
+  "word": "it",
+  "start": 7.76,
+  "end": 7.84
+ },
+ {
+  "word": "was",
+  "start": 7.84,
+  "end": 7.96
+ },
+ {
+  "word": "10",
+  "start": 7.96,
+  "end": 8.26
+ },
+ {
+  "word": "miles",
+  "start": 8.26,
+  "end": 8.5
+ },
+ {
+  "word": "away.",
+  "start": 8.5,
+  "end": 8.8
+ },
+ {
+  "word": "Now",
+  "start": 9.46,
+  "end": 9.62
+ },
+ {
+  "word": "it's",
+  "start": 9.62,
+  "end": 9.76
+ },
+ {
+  "word": "at",
+  "start": 9.76,
+  "end": 9.86
+ },
+ {
+  "word": "the",
+  "start": 9.86,
+  "end": 9.96
+ },
+ {
+  "word": "market.",
+  "start": 9.96,
+  "end": 10.24
+ },
+ {
+  "word": "The",
+  "start": 10.94,
+  "end": 11.04
+ },
+ {
+  "word": "mayor",
+  "start": 11.04,
+  "end": 11.24
+ },
+ {
+  "word": "rings",
+  "start": 11.24,
+  "end": 11.54
+ },
+ {
+  "word": "a",
+  "start": 11.54,
+  "end": 11.7
+ },
+ {
+  "word": "bell",
+  "start": 11.7,
+  "end": 11.9
+ },
+ {
+  "word": "for",
+  "start": 11.9,
+  "end": 12.1
+ },
+ {
+  "word": "every",
+  "start": 12.1,
+  "end": 12.44
+ },
+ {
+  "word": "step.",
+  "start": 12.44,
+  "end": 12.78
+ },
+ {
+  "word": "I'm",
+  "start": 13.44,
+  "end": 13.56
+ },
+ {
+  "word": "Ben,",
+  "start": 13.56,
+  "end": 13.76
+ },
+ {
+  "word": "I'm",
+  "start": 14.16,
+  "end": 14.26
+ },
+ {
+  "word": "12,",
+  "start": 14.26,
+  "end": 14.54
+ },
+ {
+  "word": "and",
+  "start": 14.98,
+  "end": 15.1
+ },
+ {
+  "word": "I",
+  "start": 15.1,
+  "end": 15.26
+ },
+ {
+  "word": "don't",
+  "start": 15.26,
+  "end": 15.42
+ },
+ {
+  "word": "trust",
+  "start": 15.42,
+  "end": 15.68
+ },
+ {
+  "word": "bells.",
+  "start": 15.68,
+  "end": 16.06
+ },
+ {
+  "word": "The",
+  "start": 16.76,
+  "end": 16.88
+ },
+ {
+  "word": "wall",
+  "start": 16.88,
+  "end": 17.12
+ },
+ {
+  "word": "protects",
+  "start": 17.12,
+  "end": 17.5
+ },
+ {
+  "word": "us,",
+  "start": 17.5,
+  "end": 17.98
+ },
+ {
+  "word": "Mr.",
+  "start": 18.24,
+  "end": 18.44
+ },
+ {
+  "word": "Hale",
+  "start": 18.56,
+  "end": 18.66
+ },
+ {
+  "word": "says.",
+  "start": 18.66,
+  "end": 18.96
+ },
+ {
+  "word": "Outside",
+  "start": 19.52,
+  "end": 19.88
+ },
+ {
+  "word": "is",
+  "start": 19.88,
+  "end": 20.26
+ },
+ {
+  "word": "worse.",
+  "start": 20.26,
+  "end": 20.6
+ },
+ {
+  "word": "Then",
+  "start": 21.22,
+  "end": 21.48
+ },
+ {
+  "word": "why",
+  "start": 21.48,
+  "end": 21.7
+ },
+ {
+  "word": "is",
+  "start": 21.7,
+  "end": 21.86
+ },
+ {
+  "word": "it",
+  "start": 21.86,
+  "end": 21.98
+ },
+ {
+  "word": "coming",
+  "start": 21.98,
+  "end": 22.22
+ },
+ {
+  "word": "for",
+  "start": 22.22,
+  "end": 22.54
+ },
+ {
+  "word": "us?",
+  "start": 22.54,
+  "end": 22.8
+ },
+ {
+  "word": "So",
+  "start": 23.34,
+  "end": 23.54
+ },
+ {
+  "word": "last",
+  "start": 23.54,
+  "end": 23.76
+ },
+ {
+  "word": "night,",
+  "start": 23.76,
+  "end": 24.06
+ },
+ {
+  "word": "I",
+  "start": 24.28,
+  "end": 24.4
+ },
+ {
+  "word": "drew",
+  "start": 24.4,
+  "end": 24.54
+ },
+ {
+  "word": "a",
+  "start": 24.54,
+  "end": 24.7
+ },
+ {
+  "word": "chalk",
+  "start": 24.7,
+  "end": 24.92
+ },
+ {
+  "word": "line",
+  "start": 24.92,
+  "end": 25.16
+ },
+ {
+  "word": "on",
+  "start": 25.16,
+  "end": 25.28
+ },
+ {
+  "word": "the",
+  "start": 25.28,
+  "end": 25.38
+ },
+ {
+  "word": "ground,",
+  "start": 25.38,
+  "end": 25.66
+ },
+ {
+  "word": "right",
+  "start": 25.98,
+  "end": 26.26
+ },
+ {
+  "word": "in",
+  "start": 26.26,
+  "end": 26.48
+ },
+ {
+  "word": "front",
+  "start": 26.48,
+  "end": 26.66
+ },
+ {
+  "word": "of",
+  "start": 26.66,
+  "end": 26.78
+ },
+ {
+  "word": "the",
+  "start": 26.78,
+  "end": 26.88
+ },
+ {
+  "word": "wall.",
+  "start": 26.88,
+  "end": 27.14
+ },
+ {
+  "word": "This",
+  "start": 27.54,
+  "end": 27.82
+ },
+ {
+  "word": "morning,",
+  "start": 27.82,
+  "end": 28.16
+ },
+ {
+  "word": "the",
+  "start": 28.52,
+  "end": 28.64
+ },
+ {
+  "word": "line",
+  "start": 28.64,
+  "end": 28.84
+ },
+ {
+  "word": "was",
+  "start": 28.84,
+  "end": 28.98
+ },
+ {
+  "word": "still",
+  "start": 28.98,
+  "end": 29.22
+ },
+ {
+  "word": "there.",
+  "start": 29.22,
+  "end": 29.5
+ },
+ {
+  "word": "The",
+  "start": 30.04,
+  "end": 30.16
+ },
+ {
+  "word": "wall",
+  "start": 30.16,
+  "end": 30.46
+ },
+ {
+  "word": "hadn't",
+  "start": 30.46,
+  "end": 30.8
+ },
+ {
+  "word": "moved.",
+  "start": 30.8,
+  "end": 31.14
+ },
+ {
+  "word": "Last",
+  "start": 31.84,
+  "end": 32.0
+ },
+ {
+  "word": "week's",
+  "start": 32.0,
+  "end": 32.4
+ },
+ {
+  "word": "chalk",
+  "start": 32.4,
+  "end": 32.54
+ },
+ {
+  "word": "marks",
+  "start": 32.54,
+  "end": 32.8
+ },
+ {
+  "word": "in",
+  "start": 32.8,
+  "end": 32.96
+ },
+ {
+  "word": "my",
+  "start": 32.96,
+  "end": 33.06
+ },
+ {
+  "word": "bedroom",
+  "start": 33.06,
+  "end": 33.4
+ },
+ {
+  "word": "were",
+  "start": 33.4,
+  "end": 33.62
+ },
+ {
+  "word": "crooked.",
+  "start": 33.62,
+  "end": 33.96
+ },
+ {
+  "word": "It",
+  "start": 34.52,
+  "end": 34.66
+ },
+ {
+  "word": "wasn't",
+  "start": 34.66,
+  "end": 34.88
+ },
+ {
+  "word": "the",
+  "start": 34.88,
+  "end": 35.0
+ },
+ {
+  "word": "wall,",
+  "start": 35.0,
+  "end": 35.32
+ },
+ {
+  "word": "it",
+  "start": 35.64,
+  "end": 35.86
+ },
+ {
+  "word": "was",
+  "start": 35.86,
+  "end": 35.96
+ },
+ {
+  "word": "the",
+  "start": 35.96,
+  "end": 36.1
+ },
+ {
+  "word": "ground.",
+  "start": 36.1,
+  "end": 36.46
+ },
+ {
+  "word": "The",
+  "start": 37.1,
+  "end": 37.26
+ },
+ {
+  "word": "whole",
+  "start": 37.26,
+  "end": 37.54
+ },
+ {
+  "word": "town",
+  "start": 37.54,
+  "end": 37.96
+ },
+ {
+  "word": "was",
+  "start": 37.96,
+  "end": 38.16
+ },
+ {
+  "word": "sliding,",
+  "start": 38.16,
+  "end": 38.66
+ },
+ {
+  "word": "slowly,",
+  "start": 39.06,
+  "end": 39.52
+ },
+ {
+  "word": "like",
+  "start": 39.98,
+  "end": 40.12
+ },
+ {
+  "word": "a",
+  "start": 40.12,
+  "end": 40.2
+ },
+ {
+  "word": "conveyor",
+  "start": 40.2,
+  "end": 40.62
+ },
+ {
+  "word": "belt.",
+  "start": 40.62,
+  "end": 40.88
+ },
+ {
+  "word": "I",
+  "start": 41.46,
+  "end": 41.62
+ },
+ {
+  "word": "ran",
+  "start": 41.62,
+  "end": 41.82
+ },
+ {
+  "word": "to",
+  "start": 41.82,
+  "end": 41.98
+ },
+ {
+  "word": "the",
+  "start": 41.98,
+  "end": 42.1
+ },
+ {
+  "word": "mayor.",
+  "start": 42.1,
+  "end": 42.28
+ },
+ {
+  "word": "He",
+  "start": 42.76,
+  "end": 42.86
+ },
+ {
+  "word": "was",
+  "start": 42.86,
+  "end": 43.0
+ },
+ {
+  "word": "ringing",
+  "start": 43.0,
+  "end": 43.22
+ },
+ {
+  "word": "the",
+  "start": 43.22,
+  "end": 43.44
+ },
+ {
+  "word": "bell,",
+  "start": 43.44,
+  "end": 43.76
+ },
+ {
+  "word": "smiling.",
+  "start": 44.0,
+  "end": 44.42
+ },
+ {
+  "word": "You",
+  "start": 45.1,
+  "end": 45.26
+ },
+ {
+  "word": "noticed,",
+  "start": 45.26,
+  "end": 45.58
+ },
+ {
+  "word": "he",
+  "start": 46.0,
+  "end": 46.2
+ },
+ {
+  "word": "whispered.",
+  "start": 46.2,
+  "end": 46.66
+ },
+ {
+  "word": "Good,",
+  "start": 47.04,
+  "end": 47.22
+ },
+ {
+  "word": "now",
+  "start": 47.78,
+  "end": 48.0
+ },
+ {
+  "word": "you",
+  "start": 48.0,
+  "end": 48.18
+ },
+ {
+  "word": "can",
+  "start": 48.18,
+  "end": 48.32
+ },
+ {
+  "word": "hear",
+  "start": 48.32,
+  "end": 48.58
+ },
+ {
+  "word": "it.",
+  "start": 48.58,
+  "end": 48.8
+ },
+ {
+  "word": "Under",
+  "start": 49.34,
+  "end": 49.56
+ },
+ {
+  "word": "the",
+  "start": 49.56,
+  "end": 49.72
+ },
+ {
+  "word": "wall,",
+  "start": 49.72,
+  "end": 50.02
+ },
+ {
+  "word": "a",
+  "start": 50.3,
+  "end": 50.4
+ },
+ {
+  "word": "dark",
+  "start": 50.4,
+  "end": 50.7
+ },
+ {
+  "word": "slot",
+  "start": 50.7,
+  "end": 51.08
+ },
+ {
+  "word": "had",
+  "start": 51.08,
+  "end": 51.34
+ },
+ {
+  "word": "opened.",
+  "start": 51.34,
+  "end": 51.6
+ },
+ {
+  "word": "Stone",
+  "start": 52.24,
+  "end": 52.58
+ },
+ {
+  "word": "teeth",
+  "start": 52.58,
+  "end": 52.98
+ },
+ {
+  "word": "ground",
+  "start": 52.98,
+  "end": 53.46
+ },
+ {
+  "word": "in",
+  "start": 53.46,
+  "end": 53.74
+ },
+ {
+  "word": "the",
+  "start": 53.74,
+  "end": 53.84
+ },
+ {
+  "word": "dark.",
+  "start": 53.84,
+  "end": 54.1
+ },
+ {
+  "word": "Every",
+  "start": 54.64,
+  "end": 54.98
+ },
+ {
+  "word": "house",
+  "start": 54.98,
+  "end": 55.36
+ },
+ {
+  "word": "leaned",
+  "start": 55.36,
+  "end": 55.68
+ },
+ {
+  "word": "toward",
+  "start": 55.68,
+  "end": 55.98
+ },
+ {
+  "word": "it.",
+  "start": 55.98,
+  "end": 56.28
+ },
+ {
+  "word": "We",
+  "start": 56.64,
+  "end": 56.9
+ },
+ {
+  "word": "never",
+  "start": 56.9,
+  "end": 57.22
+ },
+ {
+  "word": "had",
+  "start": 57.22,
+  "end": 57.46
+ },
+ {
+  "word": "a",
+  "start": 57.46,
+  "end": 57.56
+ },
+ {
+  "word": "wall",
+  "start": 57.56,
+  "end": 57.74
+ },
+ {
+  "word": "problem.",
+  "start": 57.74,
+  "end": 58.18
+ },
+ {
+  "word": "We",
+  "start": 58.7,
+  "end": 58.82
+ },
+ {
+  "word": "were",
+  "start": 58.82,
+  "end": 58.96
+ },
+ {
+  "word": "being",
+  "start": 58.96,
+  "end": 59.18
+ },
+ {
+  "word": "fed.",
+  "start": 59.18,
+  "end": 59.54
+ },
+ {
+  "word": "The",
+  "start": 60.24,
+  "end": 60.34
+ },
+ {
+  "word": "bell",
+  "start": 60.34,
+  "end": 60.54
+ },
+ {
+  "word": "rang",
+  "start": 60.54,
+  "end": 60.84
+ },
+ {
+  "word": "once",
+  "start": 60.84,
+  "end": 61.1
+ },
+ {
+  "word": "more,",
+  "start": 61.1,
+  "end": 61.46
+ },
+ {
+  "word": "one",
+  "start": 62.06,
+  "end": 62.32
+ },
+ {
+  "word": "step",
+  "start": 62.32,
+  "end": 62.58
+ },
+ {
+  "word": "left.",
+  "start": 62.58,
+  "end": 63.0
+ }
+]

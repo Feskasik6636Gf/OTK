@@ -116,5 +116,23 @@
   },
   "squelch": {
     "gain": -1
+  },
+  "knock": {
+    "gain": 2
+  },
+  "chain": {
+    "gain": -1
+  },
+  "sniff": {
+    "gain": -3
+  },
+  "bell": {
+    "gain": -2
+  },
+  "grind": {
+    "gain": 0
+  },
+  "hiss": {
+    "gain": -4
   }
 }
