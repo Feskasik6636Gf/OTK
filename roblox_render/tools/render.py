@@ -67,6 +67,15 @@ for i in ids:
                     print("rt", e)
             if os.environ.get("MB") == "0":
                 bpy.context.scene.render.use_motion_blur = False
+            if os.environ.get("DOF") == "0":
+                try:
+                    bpy.context.scene.camera.data.dof.use_dof = False
+                except Exception as e:
+                    print("dof", e)
+            if os.environ.get("BLOOM") == "0":
+                bpy.context.scene.render.use_compositing = False
+            if os.environ.get("SHADOWS") == "0":
+                bpy.context.scene.eevee.use_shadows = False
             sc = bpy.context.scene
             sc.render.filepath = os.path.join(vdir, "frames", "")
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(vdir, "blend", f"shot_{i:02d}.blend"), copy=True)

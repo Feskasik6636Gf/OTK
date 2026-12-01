@@ -35,6 +35,10 @@ on:
         description: '0 = motion blur off'
         required: false
         default: '1'
+      fast:
+        description: '1 = no DOF, no bloom'
+        required: false
+        default: '0'
 permissions:
   contents: write
 env:
@@ -72,6 +76,8 @@ jobs:
           RENDER_PCT: ${{ inputs.pct || '67' }}
           RT: ${{ inputs.rt || '1' }}
           MB: ${{ inputs.mb || '1' }}
+          DOF: ${{ inputs.fast == '1' && '0' || '1' }}
+          BLOOM: ${{ inputs.fast == '1' && '0' || '1' }}
         run: |
           if [ "$MODE" = "preview" ]; then
             ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG preview ${{ matrix.part }} 8 2>&1 \
