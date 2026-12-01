@@ -19,16 +19,16 @@ CRACK_Z = 207.0
 WALL_Z = 78.0                   # straight part of the wall (rope country)
 
 MOODS = {
-    "night": dict(world=(0.05, 0.012, 0.025), sun=(1.0, 0.50, 0.46), sun_s=1.5, fill=(1.0, 0.55, 0.6), fill_e=30000,
-                  glow=2600, beam=(1.0, 0.86, 0.6), beam_e=2.2e6),
-    "dusk": dict(world=(0.06, 0.02, 0.03), sun=(1.0, 0.55, 0.32), sun_s=1.8, fill=(1.0, 0.5, 0.4), fill_e=26000,
-                 glow=2200, beam=(1.0, 0.6, 0.3), beam_e=1.6e6),
-    "dawn": dict(world=(0.09, 0.04, 0.04), sun=(1.0, 0.8, 0.55), sun_s=2.4, fill=(1.0, 0.72, 0.62), fill_e=38000,
-                 glow=2000, beam=(1.0, 0.9, 0.62), beam_e=4.0e6),
-    "alarm": dict(world=(0.08, 0.005, 0.01), sun=(1.0, 0.18, 0.14), sun_s=2.0, fill=(1.0, 0.2, 0.2), fill_e=30000,
-                  glow=2600, beam=(1.0, 0.45, 0.25), beam_e=1.4e6),
-    "cold": dict(world=(0.03, 0.04, 0.07), sun=(0.55, 0.65, 1.0), sun_s=1.1, fill=(0.6, 0.7, 1.0), fill_e=22000,
-                 glow=3000, beam=(0.8, 0.9, 1.0), beam_e=1.5e6),
+    "night": dict(world=(0.05, 0.012, 0.025), sun=(1.0, 0.50, 0.46), sun_s=1.5, fill=(1.0, 0.55, 0.6), fill_e=90000,
+                  glow=900, beam=(1.0, 0.86, 0.6), beam_e=2.2e6),
+    "dusk": dict(world=(0.06, 0.02, 0.03), sun=(1.0, 0.55, 0.32), sun_s=1.8, fill=(1.0, 0.5, 0.4), fill_e=80000,
+                 glow=800, beam=(1.0, 0.6, 0.3), beam_e=1.6e6),
+    "dawn": dict(world=(0.09, 0.04, 0.04), sun=(1.0, 0.8, 0.55), sun_s=2.4, fill=(1.0, 0.72, 0.62), fill_e=110000,
+                 glow=700, beam=(1.0, 0.9, 0.62), beam_e=4.0e6),
+    "alarm": dict(world=(0.08, 0.005, 0.01), sun=(1.0, 0.18, 0.14), sun_s=2.0, fill=(1.0, 0.2, 0.2), fill_e=90000,
+                  glow=900, beam=(1.0, 0.45, 0.25), beam_e=1.4e6),
+    "cold": dict(world=(0.03, 0.04, 0.07), sun=(0.55, 0.65, 1.0), sun_s=1.1, fill=(0.6, 0.7, 1.0), fill_e=70000,
+                 glow=1000, beam=(0.8, 0.9, 1.0), beam_e=1.5e6),
 }
 
 
@@ -116,7 +116,7 @@ def flesh(name, c1, c2, scale=0.6, rough=0.3, bump=0.8, emit=0.15, folds=False):
 
 
 def tide_mat():
-    m = mat("tide", hexc("#8fe03a"), 0.06, emit=hexc("#6fd01f"), estr=1.1, alpha=0.7)
+    m = mat("tide", hexc("#2f8f2a"), 0.12, emit=hexc("#3fae20"), estr=0.28, alpha=0.62)
     nt = m.node_tree
     N, L = nt.nodes, nt.links
     b = next(n for n in N if n.type == "BSDF_PRINCIPLED")
@@ -427,6 +427,7 @@ def town(mood="night", tide=0.5, houses=True, ribs=True, cobble=True, beam=True,
     # lights
     light("sun", "SUN", (0, 0, 60), cfg["sun_s"], cfg["sun"], 2.0, rot=(38, 0, -20))
     light("fill", "AREA", (0, -42, 36), cfg["fill_e"], cfg["fill"], 34, target=(0, 0, 6))
+    light("wallfill", "POINT", (0, 0, 46), cfg["fill_e"] * 2.2, cfg["fill"], 6.0)
     light("tideglow", "POINT", (0, -6, 2.6), cfg["glow"], (0.45, 1.0, 0.25), 1.5)
     light("beam_l", "SPOT", (0, 0, CRACK_Z - 2), cfg["beam_e"] * crack, cfg["beam"], 1.0, rot=(0, 0, 0), spot=26, blend=0.6)
     # tide
@@ -644,7 +645,7 @@ def s06(t0, t1):
     e.pose(t0 + 0.2, armR=(80, 8), head=(0, 12, 0))
     lips(e, t0, t1)
     cam = Cam()
-    cam.push(t0, t1, up((0, -6, 0), 3.8), 7.5, 4.6, yaw=-22, pitch=6, lens=32, yaw1=-8, fstop=2.6)
+    cam.push(t0, t1, up((0, -6, 0), 3.8), 11.0, 7.0, yaw=-22, pitch=6, lens=30, yaw1=-8, fstop=3.2)
     cam.handheld(0.6)
     sfx(t0 + 0.1, "whoosh", 0.4)
 
@@ -653,7 +654,7 @@ def s06(t0, t1):
 @S(7, 16, 18, "the tide: green wave rolls at the camera, crash zoom")
 def s07(t0, t1):
     o = town("night", tide=(t0, 0.5, t1, 1.8), tide_flow_t=(t0, t1))
-    Mw = mat("tide", hexc("#8fe03a"), 0.06, emit=hexc("#6fd01f"), estr=1.1, alpha=0.7)
+    Mw = mat("tide", hexc("#2f8f2a"), 0.12, emit=hexc("#3fae20"), estr=0.28, alpha=0.62)
     wv = box("wave", (70, 6, 5.5), (0, 30, 2.6), Mw, 0.8)
     wv.keyframe_insert("location", frame=F(t0))
     wv.location = (0, -14, 2.6)
@@ -686,7 +687,6 @@ def s07(t0, t1):
 def s08(t0, t1):
     town("night", tide=(t0, 1.2, t1, 2.0), tide_flow_t=(t0, t1))
     ck = clock12((0, 6, 11))
-    ck.rotation_euler = (0, 0, math.radians(180))
     ck.scale = (1.7, 1.7, 1.7)
     cam = Cam()
     cam.whip(t0, t0 + 0.2, (14, -22, 3), (0, 6, 9), (4, -17, 12), (0, 6, 11), lens=26)
@@ -703,8 +703,8 @@ def s09(t0, t1):
     e = eli(t0, t1, "worried", loc=(0, -6, 0))
     e.act(t0, "recoil", strength=0.6, expr="worried")
     cam = Cam()
-    cam.key(t0, (3.0, -11, 1.6), (0, -6, 1.8), lens=30, focus=(0, -6, 1.8), fstop=2.4)
-    cam.key(t1, (-2.5, -10, 2.8), (0, -6, 3.2), lens=32, focus=(0, -6, 3.2), fstop=2.4, ease="EASE_IN_OUT")
+    cam.key(t0, (4.0, -14, 2.2), (0, -6, 2.6), lens=28, focus=(0, -6, 2.6), fstop=3.0)
+    cam.key(t1, (-3.0, -13, 4.0), (0, -6, 4.2), lens=30, focus=(0, -6, 4.2), fstop=3.0, ease="EASE_IN_OUT")
     cam.handheld(0.6)
     sfx(t0 + 0.1, "splash", 0.6)
     sfx(t0 + 0.55, "gasp", 0.5)
@@ -719,7 +719,7 @@ def s10(t0, t1):
     e.act(t0 + 0.3, "hands_face", strength=0.6)
     bubbles("bb", ((-2, 2), (-8, -4)), 2.3, t0, t1, 12, seed=1)
     cam = Cam()
-    cam.push(t0, t1, (0, -6, 2.4), 6.5, 3.2, yaw=15, pitch=6, lens=34, fstop=2.6)
+    cam.push(t0, t1, (0, -6, 3.6), 10.5, 6.0, yaw=15, pitch=6, lens=30, fstop=3.0)
     cam.handheld(0.8)
     sfx(t0 + 0.1, "bubble", 0.8)
     sfx(t0 + 0.3, "sizzle", 0.8)
@@ -734,8 +734,8 @@ def s11(t0, t1):
     e.act(t0 + 0.05, "panic" if False else "hands_head", expr="scream")
     steam("st", (0, -6, 2.3), t0, 7, seed=2, s=1.4)
     cam = Cam()
-    cam.key(t0, (0, -10.5, 4.2), (0, -6, 4.2), lens=36, focus=(0, -6, 4.2), fstop=2.4)
-    cam.key(t1, (0, -8.4, 5.2), (0, -6, 5.2), lens=40, focus=(0, -6, 5.2), fstop=2.4, ease="EASE_OUT")
+    cam.key(t0, (0, -14.5, 4.4), (0, -6, 4.4), lens=34, focus=(0, -6, 4.4), fstop=3.0)
+    cam.key(t1, (0, -11.5, 5.0), (0, -6, 5.0), lens=36, focus=(0, -6, 5.0), fstop=3.0, ease="EASE_OUT")
     cam.crash(t0, 36, 26, 0.12)
     shk(cam, 1.0)
     sfx(t0 + 0.02, "sizzle", 1.0)
@@ -824,8 +824,8 @@ def s16(t0, t1):
     hs = house_src()
     instance("hero_house", hs, (3, -2, 0), (1.35,) * 3, None, (0, 0, 0))
     cam = Cam()
-    cam.key(t0, (-4.5, -10.0, 2.4), (-1, -4.0, 2.4), lens=30, focus=(-1, -4.5, 2.4), fstop=2.6)
-    cam.key(t1, (1.5, -9.0, 4.4), (3, -4.8, 4.2), lens=34, focus=(3, -5.4, 4.2), fstop=2.4, ease="EASE_IN_OUT")
+    cam.key(t0, (-9, -17.0, 3.2), (-1, -4.0, 3.0), lens=30, focus=(-1, -4.5, 3.0), fstop=4.0)
+    cam.key(t1, (2.0, -14.0, 4.6), (3, -4.8, 4.2), lens=32, focus=(3, -5.4, 4.2), fstop=4.0, ease="EASE_IN_OUT")
     cam.handheld(0.5)
     sfx(t0 + 0.1, "creak", 0.5)
     sfx(t0 + 0.55, "clink", 0.5)
@@ -852,7 +852,7 @@ def s18(t0, t1):
     a.rotation_euler = (math.radians(0), math.radians(-70), math.radians(20))
     sparkle_on("anc", (0.2, -4.4, 3.2), t0 + 0.2, 1.2, 8, seed=4)
     cam = Cam()
-    cam.orbit(t0, t1, (0, -4, 2.8), 7.5, -35, 40, pitch=10, lens=30, fstop=3.0)
+    cam.orbit(t0, t1, (0, -4, 2.8), 13.0, -35, 40, pitch=10, lens=30, fstop=4.0)
     cam.handheld(0.5)
     sfx(t0 + 0.1, "clink", 0.9)
     sfx(t0 + 0.5, "ding", 0.4)
@@ -864,15 +864,15 @@ def s19(t0, t1):
     town("dusk", tide=0.12, cobble=False)
     bt = boot_src()
     b = instance("hero_boot", bt, (0, -4, 0), (2.6,) * 3, None, (0, 0, 25))
-    Mw = mat("tide", hexc("#8fe03a"), 0.06, emit=hexc("#6fd01f"), estr=1.1, alpha=0.7)
+    Mw = mat("tide", hexc("#2f8f2a"), 0.12, emit=hexc("#3fae20"), estr=0.28, alpha=0.62)
     for i in range(6):
         d = sphere(f"pour{i}", 0.3, (0.0, -4.5, 5.0), Mw, seg=8)
         d.keyframe_insert("location", frame=F(t0 + 0.2 + i * 0.07))
         d.location = (0.3 * (i % 3 - 1), -5.2, 0.2)
         d.keyframe_insert("location", frame=F(t0 + 0.55 + i * 0.07))
     cam = Cam()
-    cam.key(t0, (4, -13, 3.0), (0, -4, 2.4), lens=26, focus=(0, -4, 2.4), fstop=3.0)
-    cam.key(t1, (1, -9.5, 3.2), (0, -4, 3.0), lens=30, focus=(0, -4, 3.0), fstop=2.6, ease="EASE_OUT")
+    cam.key(t0, (6, -20, 4.0), (0, -4, 2.8), lens=26, focus=(0, -4, 2.8), fstop=4.0)
+    cam.key(t1, (2, -15, 4.2), (0, -4, 3.2), lens=30, focus=(0, -4, 3.2), fstop=4.0, ease="EASE_OUT")
     cam.crash(t0 + 0.05, 26, 40, 0.2)
     cam.handheld(0.6)
     sfx(t0 + 0.05, "whoosh", 0.7)
@@ -1062,7 +1062,7 @@ def s30(t0, t1):
 @S(31, 80, 83, "The walls are: macro glide along the slick wall, drips")
 def s31(t0, t1):
     town("night", tide=0.6)
-    Mw = mat("tide", hexc("#8fe03a"), 0.06, emit=hexc("#6fd01f"), estr=1.1, alpha=0.7)
+    Mw = mat("tide", hexc("#2f8f2a"), 0.12, emit=hexc("#3fae20"), estr=0.28, alpha=0.62)
     for i in range(5):
         x = -2.5 + i * 1.3
         d = sphere(f"dr{i}", 0.18, (x, 54.8, 6.5), Mw, (1, 1, 2.0), seg=8)
@@ -1426,7 +1426,7 @@ def s50(t0, t1):
 def s51(t0, t1):
     o = town("alarm", tide=(t0, 3.0, t1, 8.0), tide_flow_t=(t0, t1, 6.0))
     pulse(o.shell, [t0 + 0.05, t0 + 0.65], 0.06, 0.35)
-    Mw = mat("tide", hexc("#8fe03a"), 0.06, emit=hexc("#6fd01f"), estr=1.1, alpha=0.7)
+    Mw = mat("tide", hexc("#2f8f2a"), 0.12, emit=hexc("#3fae20"), estr=0.28, alpha=0.62)
     wv = box("heave", (60, 8, 9), (0, 26, 5), Mw, 1.2)
     wv.keyframe_insert("location", frame=F(t0))
     wv.location = (0, -12, 6)
