@@ -39,6 +39,14 @@ on:
         description: '1 = no DOF, no bloom'
         required: false
         default: '0'
+      step:
+        description: 'render every Nth frame (benchmarks)'
+        required: false
+        default: ''
+      shadows:
+        description: '0 = shadows off'
+        required: false
+        default: '1'
 permissions:
   contents: write
 env:
@@ -76,6 +84,8 @@ jobs:
           RENDER_PCT: ${{ inputs.pct || '67' }}
           RT: ${{ inputs.rt || '1' }}
           MB: ${{ inputs.mb || '1' }}
+          FRAME_STEP: ${{ inputs.step }}
+          SHADOWS: ${{ inputs.shadows || '1' }}
           DOF: ${{ inputs.fast == '1' && '0' || '1' }}
           BLOOM: ${{ inputs.fast == '1' && '0' || '1' }}
         run: |
