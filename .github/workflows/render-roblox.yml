@@ -27,6 +27,14 @@ on:
         description: 'resolution percentage (67 = 720x1280)'
         required: false
         default: '67'
+      rt:
+        description: '0 = ray tracing off (much faster)'
+        required: false
+        default: '1'
+      mb:
+        description: '0 = motion blur off'
+        required: false
+        default: '1'
 permissions:
   contents: write
 env:
@@ -62,6 +70,8 @@ jobs:
       - name: Render shots ${{ matrix.part }}
         env:
           RENDER_PCT: ${{ inputs.pct || '67' }}
+          RT: ${{ inputs.rt || '1' }}
+          MB: ${{ inputs.mb || '1' }}
         run: |
           if [ "$MODE" = "preview" ]; then
             ~/blender/blender -b --factory-startup -P roblox_render/tools/render.py -- $SLUG preview ${{ matrix.part }} 8 2>&1 \
@@ -97,6 +107,7 @@ jobs:
           cp roblox_render/videos/$SLUG/preview/shot_*.png roblox_render/out/preview_$SLUG/ || true
           cp roblox_render/videos/$SLUG/preview/still_*.png roblox_render/out/preview_$SLUG/ 2>/dev/null || true
       - name: Push part
+        if: ${{ env.MODE != 'bench' }}
         run: |
           git config user.name "render-bot"
           git config user.email "render-bot@users.noreply.github.com"
@@ -110,7 +121,7 @@ jobs:
 
   assemble:
     needs: render
-    if: ${{ always() && (inputs.mode || 'final') != 'preview' && (inputs.mode == 'assemble' || needs.render.result != 'cancelled') && inputs.slug != '' && inputs.slug != 'vo2' }}
+    if: ${{ always() && (inputs.mode || 'final') != 'preview' && (inputs.mode || 'final') != 'bench' && (inputs.mode == 'assemble' || needs.render.result != 'cancelled') && inputs.slug != '' && inputs.slug != 'vo2' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

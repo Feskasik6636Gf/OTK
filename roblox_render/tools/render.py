@@ -60,6 +60,13 @@ for i in ids:
         elif mode == "final":
             S = V.build(i, samples=samples or 24, pct=int(os.environ.get("RENDER_PCT", "100")))
             if os.environ.get("FRAME_STEP"): bpy.context.scene.frame_step = int(os.environ["FRAME_STEP"])
+            if os.environ.get("RT") == "0":
+                try:
+                    bpy.context.scene.eevee.use_raytracing = False
+                except Exception as e:
+                    print("rt", e)
+            if os.environ.get("MB") == "0":
+                bpy.context.scene.render.use_motion_blur = False
             sc = bpy.context.scene
             sc.render.filepath = os.path.join(vdir, "frames", "")
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(vdir, "blend", f"shot_{i:02d}.blend"), copy=True)
